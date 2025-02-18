@@ -8,23 +8,25 @@ const router = express.Router();
 
 //generate qr code
 router.post("/generate", async (req, res) => {
-  const { originalUrl } = req.body;
+  const { content } = req.body;
 
-    if (!originalUrl) {
+    if (!content) {
         return res.status(400).json({ error: "Se requiere una URL válida." });
     }
 
     try {
         // Generar QR con la URL original
-        const qrImage = await qr.toDataURL(originalUrl);
+        const qrImage = await qr.toDataURL(content);
 
-        return res.json({ qrImage, originalUrl });
+        return res.json({ qrImage, content, message: "QR generado exitosamente." });
     } catch (error) {
         console.error("Error generando el QR:", error);
-        res.status(500).json({ error: "Error interno del servidor" });
+        res.status(500).json({ message: "Error interno del servidor" });
     }
 });
 
+
+//generate dynamic qr for specific logged user
 router.post("/dynamic", async (req, res) => {
   const { content } = req.body;
   if (!content) {
