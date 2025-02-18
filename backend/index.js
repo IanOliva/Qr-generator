@@ -13,6 +13,10 @@ import qrRoutes from "./routes/qrRoutes.js";
 app.use("/users", userRoutes);
 app.use("/qr",  qrRoutes);
 
+app.get("/", (req, res) => {
+  res.send("QR-generator API");
+})
+
 //Sync DB
 sequelize.sync({ alter: true }).then(() => {
     console.log("Database synced ✔");
