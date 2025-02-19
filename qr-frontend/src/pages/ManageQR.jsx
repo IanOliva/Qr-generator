@@ -17,8 +17,8 @@ const ManageQR = () => {
 
   if (!isLoggedIn) {
     return (
-      <div className="container mx-auto p-4">
-        <h1 className="text-2xl font-bold mb-4">Iniciar Sesión</h1>
+      <div className="container mx-auto p-4 w-1/2 h-100 my-30 flex flex-col justify-center items-center gap-10 bg-white-200 rounded-md bg-clip-padding backdrop-filter backdrop-blur-sm bg-opacity-20 border border-gray-100">
+        <h1 className="text-2xl font-bold">Iniciar Sesión</h1>
         <form onSubmit={handleLogin}>
           <input
             type="email"
