@@ -14,7 +14,7 @@ router.get("/users", async (req, res) => {
 });
 
 //ADD USER
-router.get("/register", async (req, res) => {
+router.post("/register", async (req, res) => {
     try {
         const { username, email, password } = req.body;
         if (!username || !email || !password) {
