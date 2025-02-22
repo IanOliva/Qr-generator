@@ -2,6 +2,7 @@ import express from "express";
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
+import authenticateUser from "../middleware/auth.js";
 
 const router = express.Router();
 
