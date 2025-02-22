@@ -112,7 +112,7 @@ router.post("/login", async (req, res) => {
 
 router.get("/me", authenticateUser, async (req, res) => {
   try {
-    const user = await User.findByPk(req.user.id, { attributes: ["id", "username", "email"] });
+    const user = await User.findByPk(req.userId, { attributes: ["id", "username", "email"] });
     if (!user) {
       return res.status(404).json({ error: "Usuario no encontrado", success: false });
     }
