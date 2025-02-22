@@ -86,10 +86,10 @@ router.post("/login", async (req, res) => {
     
         
         const userResponse = {
-          _id: user._id,
-          name: user.name,
+          id: user.id,
+          username: user.username,
           email: user.email,
-          profilePicture: user.profilePicture,
+          
         };
     
         
@@ -113,7 +113,8 @@ router.post("/login", async (req, res) => {
 
 router.get("/me", authenticateUser, async (req, res) => {
   try {
-    const user = await User.findByPk(req.userId, { attributes: ["id", "username", "email"] });
+    const userid = req.user;
+    const user = await User.findByPk(userid, { attributes: ["id", "username", "email"] });
     if (!user) {
       return res.status(404).json({ error: "Usuario no encontrado", success: false });
     }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
-
+import axios from "axios";
 const ManageQR = () => {
   const navigate = useNavigate();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -67,13 +67,7 @@ const ManageQR = () => {
     );
   }
 
-  return (
-    <div className="container mx-auto p-4">
-      <h1 className="text-2xl font-bold mb-4">Panel de Gestión de QR</h1>
-      <p>Bienvenido, puedes ver y gestionar tus QR aquí.</p>
-      {/* Aquí puedes agregar una tabla o lista con los QR generados */}
-    </div>
-  );
+ 
 };
 
 export default ManageQR;

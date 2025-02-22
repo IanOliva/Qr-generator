@@ -7,7 +7,7 @@ const authenticateUser = (req, res, next) => {
 
   try {
     const decoded = jwt.verify(req.cookies.token, process.env.SECRET_KEY);
-    req.user = { id: decoded.id }; // Asegurar que el ID se guarda correctamente
+    req.user = decoded.userId; // Asegurar que el ID se guarda correctamente
     next();
   } catch (error) {
     return res.status(401).json({ message: "Token inválido o expirado" });
