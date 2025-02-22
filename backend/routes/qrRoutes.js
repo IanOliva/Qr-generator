@@ -1,8 +1,9 @@
 import express from "express";
-import QRCode from "../models/QRCode.js";
+
 import DynamicQRCode from "../models/DynamicQRCode.js";
 import qr from "qrcode";
-import shortid from "shortid";
+import authenticateUser from "../middleware/auth.js";
+
 
 const router = express.Router();
 
@@ -11,7 +12,7 @@ router.post("/generate", async (req, res) => {
   const { content } = req.body;
 
     if (!content) {
-        return res.status(400).json({ error: "Se requiere una URL válida." });
+        return res.status(400).json({ message: "Se requiere una URL válida." });
     }
 
     try {
@@ -27,25 +28,33 @@ router.post("/generate", async (req, res) => {
 
 
 //generate dynamic qr for specific logged user
-router.post("/dynamic", async (req, res) => {
+router.post("/dynamic/new",authenticateUser, async (req, res) => {
   const { content } = req.body;
+  const userId = req.userId; 
+
   if (!content) {
     return res.status(400).json({ error: "El contenido es requerido." });
   }
 
   try {
+
+    const qrImg = await qr.toDataURL(content);
+  
     // Crear un nuevo registro en la base de datos
-    const newQR = await DynamicQRCode.create({ content });
+    const newQR = await DynamicQRCode.create({
+      ownerId: userId,
+      qrImage: qrImg,
+      content: content
+    });
 
-    // Generar el QR que apunta al endpoint dinámico
-    const qrImage = await QRCode.toDataURL(`${BASE_URL}/qr/dynamic/${newQR.id}`);
 
-    return res.json({ id: newQR.id, qrImage });
+    return res.status(201).json({ id: newQR.id, qrImage: qrImg, message: "QR generado exitosamente." });
   } catch (error) {
     console.error("Error generando QR dinámico:", error);
     res.status(500).json({ error: "Error interno del servidor" });
   }
 });
+
 
 router.get("/dynamic/:id", async (req, res) => {
   const { id } = req.params;
@@ -58,7 +67,7 @@ router.get("/dynamic/:id", async (req, res) => {
   }
 });
 
-router.put("/dynamic/:id", async (req, res) => {
+router.put("/dynamic/update/:id", async (req, res) => {
   const { id } = req.params;
   const { newContent } = req.body;
 
@@ -72,62 +81,20 @@ router.put("/dynamic/:id", async (req, res) => {
       return res.status(404).json({ error: "QR no encontrado" });
     }
 
+    // Actualizar el contenido sin modificar la imagen
     qrRecord.content = newContent;
+    
+    // Guardar los cambios
     await qrRecord.save();
 
-    return res.json({ message: "QR actualizado", updatedContent: qrRecord.content });
+    return res.status(200).json({ message: "QR actualizado", updatedContent: qrRecord.content });
   } catch (error) {
     console.error("Error actualizando QR dinámico:", error);
-    res.status(500).json({ error: "Error interno del servidor" });
+    return res.status(500).json({ error: "Error interno del servidor" });
   }
 });
 
 
-// redirect to qr destiny
-router.get("/:shortId", async (req, res) => {
-  try {
-    const { shortId } = req.params;
-    const qrCode = await QRCode.findOne({ where: { shortId } });
-    if (!qrCode) return res.status(404).json({ error: "QR code not found" });
-
-    qrCode.scans++;
-    await qrCode.save();
-
-    res.redirect(qrCode.originalUrl);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-//update url of the qr code
-router.put("/update/:shortId", async (req, res) => {
-  try {
-    const { shortId } = req.params;
-    const { newUrl } = req.body;
-    const qrCode = await QRCode.findOne({ where: { shortId } });
-    if (!qrCode) return res.status(404).json({ error: "QR code not found" });
-
-    qrCode.originalUrl = newUrl;
-    await qrCode.save();
-
-    res.json({ message: "QR code updated successfully" });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-// get qr stats
-router.get("/stats/:shortId", async (req, res) => {
-  try {
-    const { shortId } = req.params;
-    const qrCode = await QRCode.findOne({ where: { shortId } });
-    if (!qrCode) return res.status(404).json({ error: "QR code not found" });
-
-    res.json({shortId, originalUrl: qrCode.originalUrl, scans: qrCode.scans});
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
 
 
 export default router;
