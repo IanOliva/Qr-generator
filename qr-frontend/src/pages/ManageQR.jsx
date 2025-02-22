@@ -1,18 +1,51 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 const ManageQR = () => {
+  const navigate = useNavigate();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    // Simulación de autenticación (puedes conectar con tu API)
-    if (email === "admin@example.com" && password === "123456") {
-      setIsLoggedIn(true);
-    } else {
-      alert("Credenciales incorrectas");
+
+    if (!email || !password) {
+      toast.error("Por favor, ingresa un correo y contraseña.");
+      return;
     }
+
+    try {
+      const response = await fetch("https://qr-generator-weld-two.vercel.app/users/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({ email, password }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Error en la autenticación");
+      }
+
+      const data = await response.json();
+
+      if (data.success) {
+        toast.success(data.message);
+        
+        setIsLoggedIn(true);
+        // Redirigir al usuario al dashboard
+        navigate("/dashboard");
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      console.error("Error en la solicitud de login:", error);
+      toast.error("Error en la conexión con el servidor");
+    }
+   
   };
 
   if (!isLoggedIn) {

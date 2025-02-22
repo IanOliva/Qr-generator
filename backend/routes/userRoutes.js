@@ -109,4 +109,17 @@ router.post("/login", async (req, res) => {
       }
 });
 
+router.get("/me", authenticateUser, async (req, res) => {
+  try {
+    const user = await User.findByPk(req.user.id, { attributes: ["id", "username", "email"] });
+    if (!user) {
+      return res.status(404).json({ error: "Usuario no encontrado", success: false });
+    }
+    res.json({ success: true, user });
+  } catch (error) {
+    res.status(500).json({ error: "Error interno del servidor", success: false });
+  }
+});
+
+
 export default router;
