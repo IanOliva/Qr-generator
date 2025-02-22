@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import axios from "axios";
 
 const Dashboard = () => {
   const [user, setUser] = useState(null);
@@ -6,35 +7,23 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const response = await fetch("https://qr-generator-weld-two.vercel.app/users/me", {
-          method: "GET",
-          credentials: "include", // 🔥 Incluir cookies en la solicitud
+        const response = await axios.get("https://qr-generator-weld-two.vercel.app/users/me", {
+          withCredentials: true, // 🔥 Permitir el envío de cookies
         });
 
-        const data = await response.json();
-
-        if (data.success) {
-          setUser(data.user);
-        } else {
-          console.error("Error obteniendo los datos del usuario");
-        }
+        setUser(response.data);
       } catch (error) {
-        console.error("Error:", error);
+        console.error("Error obteniendo datos del usuario:", error);
       }
     };
 
     fetchUserData();
   }, []);
 
-  if (!user) {
-    return <div>Cargando datos del usuario...</div>;
-  }
-
   return (
     <div>
-      <h1>Bienvenido, {user.username}!</h1>
-      <p>Email: {user.email}</p>
-      <p>ID: {user.id}</p>
+      <h1>Dashboard</h1>
+      {user ? <p>Bienvenido, {user.username}</p> : <p>Cargando usuario...</p>}
     </div>
   );
 };

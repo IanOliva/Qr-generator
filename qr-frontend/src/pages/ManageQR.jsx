@@ -16,36 +16,28 @@ const ManageQR = () => {
       return;
     }
 
+
+
     try {
-      const response = await fetch("https://qr-generator-weld-two.vercel.app/users/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        credentials: "include",
-        body: JSON.stringify({ email, password }),
-      });
+      const response = await axios.post(
+        "https://qr-generator-weld-two.vercel.app/users/login",
+        { email, password },
+        { withCredentials: true } // 🔥 Importante para que se almacene la cookie
+      );
 
-      if (!response.ok) {
-        throw new Error("Error en la autenticación");
-      }
-
-      const data = await response.json();
-
-      if (data.success) {
-        toast.success(data.message);
-        
+      if (response.data.success) {
+        toast.success(response.data.message);
         setIsLoggedIn(true);
-        // Redirigir al usuario al dashboard
-        navigate("/dashboard");
+        navigate("/dashboard"); // 🔥 Redirigir al dashboard
       } else {
-        toast.error(data.message);
+        toast.error(response.data.message);
       }
     } catch (error) {
-      console.error("Error en la solicitud de login:", error);
-      toast.error("Error en la conexión con el servidor");
+      console.error("Error en el login:", error);
+      toast.error("Error al iniciar sesión");
     }
-   
+
+
   };
 
   if (!isLoggedIn) {
