@@ -96,7 +96,8 @@ router.post("/login", async (req, res) => {
         return res
           .cookie("token", token, {
             httpOnly: true,
-            sameSite: "lax",
+            sameSite: "strict",
+            secure: false,
             maxAge: 24 * 60 * 60 * 1000,
           })
           .json({

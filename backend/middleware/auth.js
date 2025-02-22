@@ -1,29 +1,16 @@
 import jwt from "jsonwebtoken";
 
-export const authenticateUser = (req, res, next) => {
-  const token = req.cookies.token;
-
-  if (!token) {
-    return res.status(401).json({
-      message: "No autorizado: Se requiere un token válido",
-      success: false,
-    });
+const authenticateUser = (req, res, next) => {
+  if (!req.cookies || !req.cookies.token) {
+    return res.status(401).json({ message: "No autorizado: Token no encontrado" });
   }
 
   try {
-    // Verificar el token y decodificarlo
-    const decoded = jwt.verify(token, process.env.SECRET_KEY);
-    
-    // Guardar el ID del usuario en req.user
-    req.userId = decoded.userId; // 
-
+    const decoded = jwt.verify(req.cookies.token, process.env.SECRET_KEY);
+    req.user = { id: decoded.id }; // Asegurar que el ID se guarda correctamente
     next();
   } catch (error) {
-    console.error("Error de autenticación:", error);
-    return res.status(401).json({
-      message: "Token inválido o expirado",
-      success: false,
-    });
+    return res.status(401).json({ message: "Token inválido o expirado" });
   }
 };
 
