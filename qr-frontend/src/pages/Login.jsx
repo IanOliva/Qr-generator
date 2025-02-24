@@ -1,12 +1,13 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
-const ManageQR = () => {
+import axios, { AxiosHeaders } from "axios";
+const Login = () => {
   const navigate = useNavigate();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [user, setUser] = useState(null);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -20,12 +21,13 @@ const ManageQR = () => {
 
     try {
       const response = await axios.post(
-        "https://qr-generator-weld-two.vercel.app/users/login",
+        "http://localhost:3000/users/login",
         { email, password },
-        { withCredentials: true } // 🔥 Importante para que se almacene la cookie
       );
 
-      if (response.data.success) {
+      if (response.data.user) {
+        localStorage.setItem("tokenqruser", response.data.token);
+        setUser(response.data.user);
         toast.success(response.data.message);
         setIsLoggedIn(true);
         navigate("/dashboard"); // 🔥 Redirigir al dashboard
@@ -67,7 +69,7 @@ const ManageQR = () => {
     );
   }
 
- 
+
 };
 
-export default ManageQR;
+export default Login;

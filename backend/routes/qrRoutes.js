@@ -30,7 +30,7 @@ router.post("/generate", async (req, res) => {
 //generate dynamic qr for specific logged user
 router.post("/dynamic/new",authenticateUser, async (req, res) => {
   const { content } = req.body;
-  const userId = req.userId; 
+  const userId = req.user.id; 
 
   if (!content) {
     return res.status(400).json({ error: "El contenido es requerido." });

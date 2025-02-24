@@ -28,7 +28,6 @@ const DynamicQRCode = sequelize.define("DynamicQRCode", {
   },
 });
 
-// Definir la relación con el modelo de usuario
-DynamicQRCode.belongsTo(User, { foreignKey: "ownerId", as: "owner" });
+
 
 export default DynamicQRCode;

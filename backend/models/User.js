@@ -1,5 +1,7 @@
 import { Sequelize, DataTypes } from "sequelize";
 import sequelize from "../config/database.js";
+import DynamicQRCode from "./DynamicQRCode.js";
+
 
 const User = sequelize.define("User", {
   id: { // Agregado campo id
@@ -20,5 +22,7 @@ const User = sequelize.define("User", {
     allowNull: false,
   },
 });
+
+
 
 export default User;

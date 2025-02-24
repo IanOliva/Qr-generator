@@ -1,5 +1,6 @@
 import express from "express";
 import sequelize from "./config/database.js";
+import "./models/associations.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
@@ -7,12 +8,7 @@ const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
-app.use(cors(
-  {
-    origin: "http://localhost:5173",
-    credentials: true
-  }
-));
+app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
 
 import userRoutes from "./routes/userRoutes.js";
 import qrRoutes from "./routes/qrRoutes.js";
