@@ -1,100 +1,119 @@
-import express from "express";
-
+import { Router } from "express";
 import DynamicQRCode from "../models/DynamicQRCode.js";
 import qr from "qrcode";
 import authenticateUser from "../middleware/auth.js";
+import { isUuid, validateQrContent } from "../utils/validation.js";
 
+const renderQr = (content) =>
+  qr.toDataURL(content, {
+    errorCorrectionLevel: "M",
+    margin: 4,
+    width: 360,
+  });
 
-const router = express.Router();
+const passThrough = (req, res, next) => next();
 
-//generate qr code
-router.post("/generate", async (req, res) => {
-  const { content } = req.body;
+export const createQrRouter = ({ qrLimiter } = {}) => {
+  const router = Router();
+  const limiter = qrLimiter || passThrough;
 
-    if (!content) {
-        return res.status(400).json({ message: "Se requiere una URL válida." });
+  router.post("/generate", limiter, async (req, res) => {
+    const { value: content, error } = validateQrContent(req.body?.content);
+    if (error) {
+      return res.status(400).json({ message: error });
     }
 
     try {
-        // Generar QR con la URL original
-        const qrImage = await qr.toDataURL(content);
-
-        return res.json({ qrImage, content, message: "QR generado exitosamente." });
-    } catch (error) {
-        console.error("Error generando el QR:", error);
-        res.status(500).json({ message: "Error interno del servidor" });
+      const qrImage = await renderQr(content);
+      return res.json({ qrImage, content, message: "QR generado exitosamente." });
+    } catch (err) {
+      console.error("Error generando el QR:", err);
+      return res.status(500).json({ message: "Error interno del servidor" });
     }
-});
+  });
 
-
-//generate dynamic qr for specific logged user
-router.post("/dynamic/new",authenticateUser, async (req, res) => {
-  const { content } = req.body;
-  const userId = req.user.id; 
-
-  if (!content) {
-    return res.status(400).json({ error: "El contenido es requerido." });
-  }
-
-  try {
-
-    const qrImg = await qr.toDataURL(content);
-  
-    // Crear un nuevo registro en la base de datos
-    const newQR = await DynamicQRCode.create({
-      ownerId: userId,
-      qrImage: qrImg,
-      content: content
-    });
-
-
-    return res.status(201).json({ id: newQR.id, qrImage: qrImg, message: "QR generado exitosamente." });
-  } catch (error) {
-    console.error("Error generando QR dinámico:", error);
-    res.status(500).json({ error: "Error interno del servidor" });
-  }
-});
-
-
-router.get("/dynamic/:id", async (req, res) => {
-  const { id } = req.params;
-  try {
-    const qrRecord = await DynamicQRCode.findByPk(id);
-    if (!qrRecord) return res.status(404).json({ error: "QR code not found" });
-    return res.json({ content: qrRecord.content });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.put("/dynamic/update/:id", async (req, res) => {
-  const { id } = req.params;
-  const { newContent } = req.body;
-
-  if (!newContent) {
-    return res.status(400).json({ error: "El nuevo contenido es requerido." });
-  }
-
-  try {
-    const qrRecord = await DynamicQRCode.findByPk(id);
-    if (!qrRecord) {
-      return res.status(404).json({ error: "QR no encontrado" });
+  router.post("/dynamic/new", limiter, authenticateUser, async (req, res) => {
+    const { value: content, error } = validateQrContent(req.body?.content);
+    if (error) {
+      return res.status(400).json({ error });
     }
 
-    // Actualizar el contenido sin modificar la imagen
-    qrRecord.content = newContent;
-    
-    // Guardar los cambios
-    await qrRecord.save();
+    try {
+      const qrImage = await renderQr(content);
+      const newQR = await DynamicQRCode.create({
+        ownerId: req.user.id,
+        qrImage,
+        content,
+      });
 
-    return res.status(200).json({ message: "QR actualizado", updatedContent: qrRecord.content });
-  } catch (error) {
-    console.error("Error actualizando QR dinámico:", error);
-    return res.status(500).json({ error: "Error interno del servidor" });
-  }
-});
+      return res.status(201).json({
+        id: newQR.id,
+        content: newQR.content,
+        qrImage,
+        message: "QR generado exitosamente.",
+      });
+    } catch (err) {
+      console.error("Error generando QR dinámico:", err);
+      return res.status(500).json({ error: "Error interno del servidor" });
+    }
+  });
 
+  router.get("/dynamic/:id", async (req, res) => {
+    const { id } = req.params;
 
+    if (!isUuid(id)) {
+      return res.status(400).json({ error: "ID de QR inválido." });
+    }
 
+    try {
+      const qrRecord = await DynamicQRCode.findByPk(id);
+      if (!qrRecord) {
+        return res.status(404).json({ error: "QR code not found" });
+      }
+      return res.json({ content: qrRecord.content });
+    } catch (err) {
+      console.error("Error consultando QR dinámico:", err);
+      return res.status(500).json({ error: "Error interno del servidor" });
+    }
+  });
 
-export default router;
+  router.put("/dynamic/update/:id", authenticateUser, async (req, res) => {
+    const { id } = req.params;
+
+    if (!isUuid(id)) {
+      return res.status(400).json({ error: "ID de QR inválido." });
+    }
+
+    const { value: newContent, error } = validateQrContent(req.body?.newContent);
+    if (error) {
+      return res.status(400).json({ error: "El nuevo contenido es requerido." });
+    }
+
+    try {
+      // Solo el dueño puede modificar el QR. Un 404 evita revelar si el ID existe.
+      const qrRecord = await DynamicQRCode.findOne({
+        where: { id, ownerId: req.user.id },
+      });
+
+      if (!qrRecord) {
+        return res.status(404).json({ error: "QR no encontrado" });
+      }
+
+      qrRecord.content = newContent;
+      qrRecord.qrImage = await renderQr(newContent);
+      await qrRecord.save();
+
+      return res.status(200).json({
+        message: "QR actualizado",
+        updatedContent: qrRecord.content,
+      });
+    } catch (err) {
+      console.error("Error actualizando QR dinámico:", err);
+      return res.status(500).json({ error: "Error interno del servidor" });
+    }
+  });
+
+  return router;
+};
+
+export default createQrRouter();

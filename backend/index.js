@@ -1,33 +1,24 @@
-import express from "express";
+import app from "./app.js";
 import sequelize from "./config/database.js";
 import "./models/associations.js";
-import cors from "cors";
-import cookieParser from "cookie-parser";
+import { validateConfig } from "./config/env.js";
 
-const app = express();
+const port = process.env.PORT || 3000;
 
-app.use(express.json());
-app.use(cookieParser());
-app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
-
-import userRoutes from "./routes/userRoutes.js";
-import qrRoutes from "./routes/qrRoutes.js";
-
-app.use("/users", userRoutes);
-app.use("/qr",  qrRoutes);
-
-app.get("/", (req, res) => {
-  res.send("QR-generator API");
-})
-
-//Sync DB
-sequelize.sync({ alter: true }).then(() => {
+const start = async () => {
+  try {
+    validateConfig();
+    await sequelize.authenticate();
+    await sequelize.sync();
     console.log("Database synced ✔");
-}).catch((error) => {
-    console.error("Error syncing database:", error);
-});
 
+    app.listen(port, () => {
+      console.log(`Server is running on port http://localhost:${port}`);
+    });
+  } catch (error) {
+    console.error("No se pudo iniciar el servidor:", error);
+    process.exit(1);
+  }
+};
 
-app.listen(process.env.PORT, () => {
-  console.log(`Server is running on port http://localhost:${process.env.PORT}`);
-});
+start();

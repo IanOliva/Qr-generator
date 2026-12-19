@@ -1,23 +1,24 @@
-import express from "express";
-import User from "../models/User.js";
-import jwt from "jsonwebtoken";
-import bcrypt from "bcrypt";
+import { Router } from "express";
 import authenticateUser from "../middleware/auth.js";
-import { registerUser, loginUser, getUserData } from "../controllers/userController.js";
+import {
+  getUserData,
+  loginUser,
+  logoutUser,
+  registerUser,
+} from "../controllers/userController.js";
 
-const router = express.Router();
+const passThrough = (req, res, next) => next();
 
+export const createUserRouter = ({ authLimiter } = {}) => {
+  const router = Router();
+  const limiter = authLimiter || passThrough;
 
+  router.post("/register", limiter, registerUser);
+  router.post("/login", limiter, loginUser);
+  router.post("/logout", logoutUser);
+  router.get("/me", authenticateUser, getUserData);
 
-//ADD USER
-router.post("/register", registerUser);
+  return router;
+};
 
-//user login
-router.post("/login", loginUser);
-
-//get user data
-router.get('/me', authenticateUser, getUserData);
-
-
-
-export default router;
+export default createUserRouter();
