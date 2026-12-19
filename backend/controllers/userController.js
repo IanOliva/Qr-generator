@@ -1,75 +1,104 @@
-import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken';
-import User from '../models/User.js';
-import DynamicQRCode from '../models/DynamicQRCode.js';
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import User from "../models/User.js";
+import DynamicQRCode from "../models/DynamicQRCode.js";
+import {
+  COOKIE_NAME,
+  getCookieOptions,
+  getJwtExpiresIn,
+  getJwtSecret,
+} from "../config/env.js";
+import { validateLogin, validateRegistration } from "../utils/validation.js";
 
-//user register
+const BCRYPT_ROUNDS = 12;
+
+// Hash válido usado para igualar el tiempo de respuesta cuando el usuario no existe.
+const DUMMY_HASH = "$2b$12$ubWmNHOBoy7XEa9pftFNi.7mpXqng/A4htoJl6NZw0/Ye82KwiVOC";
+
 export const registerUser = async (req, res) => {
+  const { value, error } = validateRegistration(req.body);
+  if (error) {
+    return res.status(400).json({ message: error, success: false });
+  }
 
-    try {
-        const { username, email, password } = req.body;
-        if (!username || !email || !password) {
-          return res
-            .status(400)
-            .json({ message: "Todos los campos son obligatorios", success: false });
-        }
-        const user = await User.findOne({ where: { email: email } });
-        if (user) {
-          return res
-            .status(409)
-            .json({ message: "El email ya está registrado", success: false });
-        }
-        const hashedPassword = await bcrypt.hash(password, 10);
-    
-    
-        await User.create({
-          username,
-          email,
-          password: hashedPassword,
-        });
-    
-        return res
-          .status(201)
-          .json({ message: "Usuario creado con éxito", success: true });
-      } catch (error) {
-        console.error(error);
-        res.status(500).json({ message: "Error del servidor", success: false });
-      }
+  const { username, email, password } = value;
+
+  try {
+    const existingUser = await User.findOne({ where: { email } });
+    if (existingUser) {
+      return res.status(409).json({
+        message: "El email ya está registrado",
+        success: false,
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, BCRYPT_ROUNDS);
+    await User.create({ username, email, password: hashedPassword });
+
+    return res.status(201).json({
+      message: "Usuario creado con éxito",
+      success: true,
+    });
+  } catch (err) {
+    if (err?.name === "SequelizeUniqueConstraintError") {
+      return res.status(409).json({
+        message: "El email ya está registrado",
+        success: false,
+      });
+    }
+
+    console.error("Error registrando usuario:", err);
+    return res.status(500).json({
+      message: "Error del servidor",
+      success: false,
+    });
+  }
 };
 
-
-
-// Controlador para manejar el login
 export const loginUser = async (req, res) => {
-  const { email, password } = req.body;
+  const { value, error } = validateLogin(req.body);
+  if (error) {
+    return res.status(400).json({ message: error });
+  }
+
+  const { email, password } = value;
 
   try {
     const user = await User.findOne({ where: { email } });
+
     if (!user) {
-      return res.status(401).json({ message: 'Credenciales inválidas' });
+      await bcrypt.compare(password, DUMMY_HASH);
+      return res.status(401).json({ message: "Credenciales inválidas" });
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-      return res.status(401).json({ message: 'Credenciales inválidas' });
+      return res.status(401).json({ message: "Credenciales inválidas" });
     }
 
-    // Generar el token
-    const token = jwt.sign({ id: user.id }, process.env.SECRET_KEY, { expiresIn: '24h' });
+    const token = jwt.sign({ id: user.id }, getJwtSecret(), {
+      algorithm: "HS256",
+      expiresIn: getJwtExpiresIn(),
+    });
+
+    res.cookie(COOKIE_NAME, token, getCookieOptions());
 
     return res.json({
-      token,
-      message: 'Inicio de sesión exitoso',
-      user: { id: user.id, email: user.email ,username:user.username},
+      message: "Inicio de sesión exitoso",
+      user: { id: user.id, email: user.email, username: user.username },
     });
-  } catch (error) {
-    console.error('Error en el login:', error);
-    return res.status(500).json({ message: 'Error en el servidor' });
+  } catch (err) {
+    console.error("Error en el login:", err);
+    return res.status(500).json({ message: "Error en el servidor" });
   }
 };
 
+export const logoutUser = (req, res) => {
+  const { maxAge, ...cookieOptions } = getCookieOptions();
+  res.clearCookie(COOKIE_NAME, cookieOptions);
+  return res.json({ message: "Sesión cerrada", success: true });
+};
 
-// Controlador para obtener los datos del usuario autenticado
 export const getUserData = async (req, res) => {
   try {
     const user = await User.findByPk(req.user.id, {
@@ -77,19 +106,19 @@ export const getUserData = async (req, res) => {
       include: [
         {
           model: DynamicQRCode,
-          as:"qrCodes",
-          attributes: ["id", "qrImage", "content"],
-        }
-      ], 
+          as: "qrCodes",
+          attributes: ["id", "content", "createdAt", "updatedAt"],
+        },
+      ],
     });
 
     if (!user) {
       return res.status(404).json({ message: "Usuario no encontrado" });
     }
 
-    return res.json({ user }); // Devuelve solo los campos seleccionados
-  } catch (error) {
-    console.error("Error al obtener el usuario:", error);
+    return res.json({ user });
+  } catch (err) {
+    console.error("Error al obtener el usuario:", err);
     return res.status(500).json({ message: "Error en el servidor" });
   }
 };
