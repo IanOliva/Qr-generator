@@ -24,6 +24,7 @@ The patch files are in [`patches/`](patches/). Each patch is a `git format-patch
 | `0003-frontend-3d-redesign.patch` | Replaces the UI with the new design system, 3D tilt cards, interactive background, auth context, login/register page, dashboard, generator page, and the Vite `/api` proxy. |
 | `0004-docs.patch` | Adds this roadmap, `SECURITY_AUDIT.md`, and updates the frontend README. |
 | `0005-security-deps.patch` | Updates backend and frontend lockfiles, upgrades `bcrypt` to v6 and overrides `uuid` to a patched version so `npm audit` reports 0 vulnerabilities in both folders. |
+| `0006-vercel-deploy.patch` | Adds the Vercel serverless entry and rewrites for the API, plus the SPA fallback rewrite for the frontend. |
 
 ### Apply on a fresh clone
 
@@ -183,6 +184,34 @@ Not verified in this workspace:
 - Saving a QR through the UI against the real API; the preview used a local stub server only for visual checks. The API save and ownership paths are covered by backend tests.
 
 ### Phase 5 — Deploy safely
+
+#### Deploy on Vercel (two projects, same repository)
+
+Create two Vercel projects from the same repo: one for `backend/` and one for `qr-frontend/`. Do not set a custom root for both at the same time; set the **Root Directory** in each project.
+
+**Backend project**
+
+- Root Directory: `backend`. Framework preset: Other / Node.js.
+- Entry: `backend/api/index.js` connects once per cold start and forwards every request to the Express app. `backend/vercel.json` rewrites all paths to `/api`.
+- Environment variables (Production):
+  - `NODE_ENV=production`
+  - `DATABASE`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_DIALECT=mysql` (a MySQL reachable from the internet; `localhost` does not work on Vercel)
+  - `SECRET_KEY` (random, 32+ characters), `JWT_EXPIRES_IN=24h`
+  - `CORS_ORIGINS=https://<frontend-project>.vercel.app`
+  - Leave `COOKIE_SAME_SITE` and `COOKIE_SECURE` unset: in production they default to `none` and `true`.
+- After deploy, test `https://<backend-project>.vercel.app/health`.
+
+**Frontend project**
+
+- Root Directory: `qr-frontend`. Framework preset: Vite. Output directory: `dist`.
+- Environment variable (Production): `VITE_API_URL=https://<backend-project>.vercel.app` (no trailing slash). Vercel reads it at build time, so redeploy after changing it.
+- `qr-frontend/vercel.json` rewrites unknown paths to `/index.html` so `/login` and `/dashboard` work on refresh.
+- Optional: proxy the API through the frontend project (`/api/*` rewrite to the backend URL) and keep `VITE_API_URL=/api` so the cookie is first-party. This avoids browsers that block third-party cookies. Add the frontend origin to `CORS_ORIGINS` in either case.
+
+**After both deploys**
+
+- Update `CORS_ORIGINS` in the backend project if the frontend URL changes, then redeploy the backend.
+- Run the smoke test below. The in-memory rate limits are per serverless instance; plan the shared store (Redis) from the future roadmap for real limits.
 
 Order of operations:
 
