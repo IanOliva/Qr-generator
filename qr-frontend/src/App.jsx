@@ -17,21 +17,21 @@ const App = () => {
           toastOptions={{
             duration: 3500,
             style: {
-              background: "rgba(8, 13, 34, 0.92)",
-              color: "#e2e8f0",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
-              borderRadius: "1rem",
-              backdropFilter: "blur(16px)",
-              boxShadow: "0 18px 48px -18px rgba(0, 0, 0, 0.9)",
-              fontSize: "0.86rem",
+              background: "#0c130f",
+              color: "#d7e6d9",
+              border: "1px solid #3f5b49",
+              borderRadius: "2px",
+              boxShadow: "4px 4px 0 rgba(0, 0, 0, 0.6)",
+              fontFamily: '"IBM Plex Mono", ui-monospace, monospace',
+              fontSize: "0.8rem",
               fontWeight: 600,
               padding: "0.8rem 1rem",
             },
             success: {
-              iconTheme: { primary: "#22d3ee", secondary: "#061021" },
+              iconTheme: { primary: "#7dff72", secondary: "#061007" },
             },
             error: {
-              iconTheme: { primary: "#fb7185", secondary: "#061021" },
+              iconTheme: { primary: "#ff6b6b", secondary: "#061007" },
             },
           }}
         />
@@ -46,7 +46,7 @@ const App = () => {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>
-          <footer className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-8 text-center text-xs text-slate-500 sm:px-8">
+          <footer className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-8 text-center text-[0.68rem] tracking-[0.08em] text-dim uppercase sm:px-8">
             QR Manager · Crea, guarda y comparte códigos QR.
           </footer>
         </div>

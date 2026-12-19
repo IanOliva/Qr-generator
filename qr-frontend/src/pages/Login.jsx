@@ -106,10 +106,10 @@ const Login = () => {
             <span className="eyebrow-dot" />
             Acceso seguro
           </span>
-          <h1 className="font-display mt-5 text-5xl leading-[1.05] font-semibold tracking-tight text-white">
+          <h1 className="font-display mt-5 text-6xl leading-[0.95] tracking-tight text-term">
             Tus códigos QR, <span className="gradient-text">siempre a mano.</span>
           </h1>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-300/85">
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-term/80">
             Inicia sesión para guardar tus códigos, encontrarlos en tu panel y
             descargarlos cuando los necesites.
           </p>
@@ -120,10 +120,10 @@ const Login = () => {
                 <QrIcon className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="font-display text-base font-semibold text-white">
+                <h2 className="font-display text-xl text-term">
                   Tu colección en un solo lugar
                 </h2>
-                <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                <p className="mt-1 text-sm leading-relaxed text-muted">
                   Guarda cada QR y descárgalo de nuevo en cualquier momento.
                 </p>
               </div>
@@ -134,10 +134,10 @@ const Login = () => {
                 <ShieldCheckIcon className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="font-display text-base font-semibold text-white">
+                <h2 className="font-display text-xl text-term">
                   Sesión protegida
                 </h2>
-                <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                <p className="mt-1 text-sm leading-relaxed text-muted">
                   Usamos cookies HttpOnly y contraseñas cifradas con hash.
                 </p>
               </div>
@@ -148,34 +148,34 @@ const Login = () => {
                 <SparklesIcon className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="font-display text-base font-semibold text-white">
+                <h2 className="font-display text-xl text-term">
                   Listo para compartir
                 </h2>
-                <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                <p className="mt-1 text-sm leading-relaxed text-muted">
                   Descarga tus códigos en PNG con un solo clic.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-2 text-xs text-slate-400">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">
-              <CheckIcon className="h-3.5 w-3.5 text-cyan-300" />
+          <div className="mt-10 flex flex-wrap gap-2 text-xs text-muted">
+            <span className="chip-terminal">
+              <CheckIcon className="h-3.5 w-3.5 text-phos" />
               Sin tarjeta
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">
-              <CheckIcon className="h-3.5 w-3.5 text-cyan-300" />
+            <span className="chip-terminal">
+              <CheckIcon className="h-3.5 w-3.5 text-phos" />
               Sin anuncios
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">
-              <CheckIcon className="h-3.5 w-3.5 text-cyan-300" />
+            <span className="chip-terminal">
+              <CheckIcon className="h-3.5 w-3.5 text-phos" />
               Cancela cuando quieras
             </span>
           </div>
         </section>
 
         <section className="reveal reveal-delay-1 mx-auto w-full max-w-md lg:max-w-none">
-          <div className="glass-panel rounded-[2rem] p-6 sm:p-8">
+          <div className="glass-panel p-6 sm:p-8">
             <div>
               <div className="mb-6 flex items-center justify-between gap-3 lg:hidden">
                 <span className="eyebrow">
@@ -203,10 +203,10 @@ const Login = () => {
                 </button>
               </div>
 
-              <h2 className="font-display mt-6 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              <h2 className="font-display mt-6 text-3xl tracking-tight text-term sm:text-4xl">
                 {isRegister ? "Crea tu cuenta" : "Bienvenido de nuevo"}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              <p className="mt-2 text-sm leading-relaxed text-muted">
                 {isRegister
                   ? "Regístrate para guardar y descargar tus códigos QR."
                   : "Entra para ver y gestionar tus códigos guardados."}
@@ -219,7 +219,7 @@ const Login = () => {
                       Nombre de usuario
                     </label>
                     <div className="relative">
-                      <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-slate-500">
+                      <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-dim">
                         <UserIcon className="h-5 w-5" />
                       </span>
                       <input
@@ -242,7 +242,7 @@ const Login = () => {
                     Correo electrónico
                   </label>
                   <div className="relative">
-                    <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-slate-500">
+                    <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-dim">
                       <MailIcon className="h-5 w-5" />
                     </span>
                     <input
@@ -264,7 +264,7 @@ const Login = () => {
                     Contraseña
                   </label>
                   <div className="relative">
-                    <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-slate-500">
+                    <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-dim">
                       <LockIcon className="h-5 w-5" />
                     </span>
                     <input
@@ -293,7 +293,7 @@ const Login = () => {
                     </button>
                   </div>
                   {isRegister && (
-                    <p className="mt-2 text-xs text-slate-400">
+                    <p className="mt-2 text-xs text-dim">
                       Usa al menos 8 caracteres, con una letra y un número.
                     </p>
                   )}
@@ -316,13 +316,13 @@ const Login = () => {
                 </button>
               </form>
 
-              <p className="mt-4 text-center text-xs leading-relaxed text-slate-400">
+              <p className="mt-4 text-center text-xs leading-relaxed text-muted">
                 {isRegister ? (
                   <>
                     ¿Ya tienes cuenta?{" "}
                     <button
                       type="button"
-                      className="font-semibold text-cyan-300 hover:text-cyan-200"
+                      className="font-semibold text-phos hover:text-[#b9ffb0]"
                       onClick={() => switchMode("login")}
                     >
                       Inicia sesión
@@ -333,7 +333,7 @@ const Login = () => {
                     ¿No tienes cuenta?{" "}
                     <button
                       type="button"
-                      className="font-semibold text-cyan-300 hover:text-cyan-200"
+                      className="font-semibold text-phos hover:text-[#b9ffb0]"
                       onClick={() => switchMode("register")}
                     >
                       Regístrate gratis
@@ -342,15 +342,15 @@ const Login = () => {
                 )}
               </p>
 
-              <div className="mt-6 flex items-center justify-center gap-2 border-t border-white/10 pt-5 text-xs text-slate-500">
+              <div className="mt-6 flex items-center justify-center gap-2 border-t border-line pt-5 text-xs text-dim">
                 <LockIcon className="h-3.5 w-3.5" />
                 <span>Conexión protegida y datos cifrados</span>
               </div>
             </div>
           </div>
 
-          <p className="mt-4 text-center text-sm text-slate-400">
-            <Link to="/" className="inline-flex items-center gap-1.5 hover:text-cyan-200">
+          <p className="mt-4 text-center text-sm text-muted">
+            <Link to="/" className="inline-flex items-center gap-1.5 hover:text-phos">
               <ArrowRightIcon className="h-4 w-4 rotate-180" />
               Volver al generador
             </Link>

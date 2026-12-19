@@ -25,6 +25,8 @@ The patch files are in [`patches/`](patches/). Each patch is a `git format-patch
 | `0004-docs.patch` | Adds this roadmap, `SECURITY_AUDIT.md`, and updates the frontend README. |
 | `0005-security-deps.patch` | Updates backend and frontend lockfiles, upgrades `bcrypt` to v6 and overrides `uuid` to a patched version so `npm audit` reports 0 vulnerabilities in both folders. |
 | `0006-vercel-deploy.patch` | Adds the Vercel serverless entry and rewrites for the API, plus the SPA fallback rewrite for the frontend. |
+| `0007-fix-click-tilt.patch` | Removes the 3D tilt from cards with controls so buttons and submit actions stay clickable. |
+| `0008-retro-terminal-style.patch` | Applies the Retro-terminal / Y2K visual style: CRT scanlines, phosphor green palette, pixel and monospace fonts, hard-edged panels and a new logo. |
 
 ### Apply on a fresh clone
 

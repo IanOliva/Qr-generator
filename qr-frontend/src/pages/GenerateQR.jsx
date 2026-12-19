@@ -112,36 +112,36 @@ const GenerateQR = () => {
             Generador QR gratuito
           </span>
 
-          <h1 className="font-display mt-5 text-4xl leading-[1.05] font-semibold tracking-tight text-white sm:text-5xl xl:text-[3.7rem]">
+          <h1 className="font-display mt-5 text-5xl leading-[0.95] tracking-tight text-term sm:text-6xl xl:text-7xl">
             Crea códigos QR <span className="gradient-text">que destacan.</span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300/85 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-term/80 sm:text-lg">
             Convierte cualquier enlace o texto en un QR nítido, listo para descargar
             o guardar en tu cuenta. Sin registro para empezar.
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300/80">
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
             <span className="inline-flex items-center gap-2">
-              <CheckIcon className="h-4 w-4 text-cyan-300" />
+              <CheckIcon className="h-4 w-4 text-phos" />
               Descarga en PNG
             </span>
             <span className="inline-flex items-center gap-2">
-              <CheckIcon className="h-4 w-4 text-cyan-300" />
+              <CheckIcon className="h-4 w-4 text-phos" />
               Sin marcas de agua
             </span>
             <span className="inline-flex items-center gap-2">
-              <CheckIcon className="h-4 w-4 text-cyan-300" />
+              <CheckIcon className="h-4 w-4 text-phos" />
               Cuenta opcional
             </span>
           </div>
 
-          <form onSubmit={handleGenerate} className="glass-panel mt-8 rounded-3xl p-5 sm:p-6" noValidate>
+          <form onSubmit={handleGenerate} className="glass-panel mt-8 p-5 sm:p-6" noValidate>
             <label htmlFor="qr-content" className="field-label">
               Contenido del código
             </label>
             <div className="relative">
-              <span className="pointer-events-none absolute top-4 left-4 text-slate-500">
+              <span className="pointer-events-none absolute top-4 left-4 text-dim">
                 <LinkIcon className="h-5 w-5" />
               </span>
               <textarea
@@ -156,9 +156,9 @@ const GenerateQR = () => {
               />
             </div>
 
-            <div className="mt-2 flex items-center justify-between gap-4 text-xs text-slate-400">
+            <div className="mt-2 flex items-center justify-between gap-4 text-xs text-dim">
               <span>Enlaces, texto libre o datos de contacto.</span>
-              <span className={overLimit ? "font-bold text-rose-300" : ""}>
+              <span className={overLimit ? "font-bold text-[#ff9b9b]" : ""}>
                 {byteLength}/{MAX_BYTES}
               </span>
             </div>
@@ -188,7 +188,7 @@ const GenerateQR = () => {
                   disabled={saving || saved}
                 >
                   {saved ? (
-                    <CheckIcon className="h-4 w-4 text-emerald-300" />
+                    <CheckIcon className="h-4 w-4 text-phos" />
                   ) : (
                     <SaveIcon className="h-4 w-4" />
                   )}
@@ -209,7 +209,7 @@ const GenerateQR = () => {
             </div>
 
             {qr && user && !saved && (
-              <p className="mt-3 text-xs text-slate-400">
+              <p className="mt-3 text-xs text-dim">
                 Se guardará en tu panel para descargarlo cuando quieras.
               </p>
             )}
@@ -225,16 +225,16 @@ const GenerateQR = () => {
               <div>
                 <div className="mb-5 flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-bold tracking-[0.18em] text-cyan-200/80 uppercase">
+                    <p className="text-xs font-bold tracking-[0.18em] text-phos uppercase">
                       Vista previa
                     </p>
-                    <p className="mt-1 text-sm text-slate-400">
-                      {qr ? "Tu código está listo" : "Mueve el cursor para inclinar"}
+                    <p className="mt-1 text-sm text-dim">
+                      {qr ? "Tu código está listo" : "Esperando entrada..."}
                     </p>
                   </div>
                   <span className="mini-badge">
-                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
-                    3D
+                    <span className="h-1.5 w-1.5 bg-phos" />
+                    PNG
                   </span>
                 </div>
 
@@ -248,7 +248,7 @@ const GenerateQR = () => {
                         value="https://qr-manager.app"
                         size={220}
                         bgColor="transparent"
-                        fgColor="#0b1026"
+                        fgColor="#07100a"
                         level="M"
                         marginSize={2}
                       />
@@ -257,10 +257,10 @@ const GenerateQR = () => {
                 </div>
 
                 <div className="mx-auto mt-5 max-w-[280px] text-center">
-                  <p className="truncate text-sm font-semibold text-slate-200">
+                  <p className="truncate text-sm font-semibold text-term">
                     {qr ? qr.content : "Tu QR aparecerá aquí"}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-1 text-xs leading-relaxed text-dim">
                     {qr
                       ? "Descárgalo en PNG o guárdalo en tu cuenta."
                       : "Escribe un enlace o texto y pulsa Generar."}
@@ -281,11 +281,11 @@ const GenerateQR = () => {
             </div>
 
             <div className="float-chip float-chip--top">
-              <SparklesIcon className="h-4 w-4 text-cyan-300" />
+              <SparklesIcon className="h-4 w-4 text-amber" />
               Alta resolución
             </div>
             <div className="float-chip float-chip--bottom">
-              <ShieldCheckIcon className="h-4 w-4 text-emerald-300" />
+              <ShieldCheckIcon className="h-4 w-4 text-phos" />
               Listo para imprimir
             </div>
           </div>

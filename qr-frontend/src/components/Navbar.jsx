@@ -35,11 +35,12 @@ const Navbar = () => {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
-      <nav className="nav-shell mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 sm:px-6">
+      <nav className="nav-shell mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <Link to="/" className="flex items-center gap-2.5" onClick={closeMenu}>
           <LogoMark className="h-9 w-9" />
-          <span className="font-display text-lg font-semibold tracking-tight text-white">
-            QR{" "}<span className="text-cyan-300">Manager</span>
+          <span className="font-display text-2xl tracking-tight text-term">
+            QR{" "}<span className="text-phos">Manager</span>
+            <span className="cursor-block" aria-hidden="true" />
           </span>
         </Link>
 
@@ -60,8 +61,8 @@ const Navbar = () => {
         <div className="hidden items-center gap-2 md:flex">
           {user ? (
             <>
-              <span className="mr-1 flex items-center gap-2 text-sm text-slate-400">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-xs font-bold text-cyan-200">
+              <span className="mr-1 flex items-center gap-2 text-sm text-muted">
+                <span className="flex h-8 w-8 items-center justify-center border border-line bg-panel text-xs font-bold text-phos">
                   {user.username?.charAt(0).toUpperCase()}
                 </span>
                 <span className="max-w-[140px] truncate">{user.username}</span>
@@ -94,7 +95,7 @@ const Navbar = () => {
       </nav>
 
       {mobileOpen && (
-        <div className="nav-shell mx-auto mt-2 max-w-6xl rounded-2xl p-3 md:hidden">
+        <div className="nav-shell mx-auto mt-2 max-w-6xl p-3 md:hidden">
           <div className="flex flex-col gap-1">
             <Link
               to="/"
@@ -112,7 +113,7 @@ const Navbar = () => {
                 Mis códigos
               </Link>
             )}
-            <div className="mt-2 border-t border-white/10 pt-3">
+            <div className="mt-2 border-t border-line pt-3">
               {user ? (
                 <button
                   type="button"

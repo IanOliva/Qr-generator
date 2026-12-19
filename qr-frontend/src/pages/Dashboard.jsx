@@ -83,21 +83,21 @@ const SavedQRCard = ({ qr }) => {
             value={qr.content}
             size={220}
             bgColor="#ffffff"
-            fgColor="#070b1a"
+            fgColor="#07100a"
             level="M"
             marginSize={4}
           />
         </div>
 
         <p
-          className="mt-4 line-clamp-2 text-sm leading-relaxed break-all text-slate-200"
+          className="mt-4 line-clamp-2 text-sm leading-relaxed break-all text-term"
           title={qr.content}
         >
           {qr.content}
         </p>
 
         <div className="mt-4 flex items-center justify-between gap-3">
-          <span className="text-xs text-slate-500">{formatDate(qr.createdAt)}</span>
+          <span className="text-xs text-dim">{formatDate(qr.createdAt)}</span>
           <button type="button" className="btn btn-ghost btn-xs" onClick={handleDownload}>
             <DownloadIcon className="h-3.5 w-3.5" />
             Descargar
@@ -115,12 +115,12 @@ const DashboardSkeleton = () => (
     <div className="skeleton mt-4 h-5 w-2/3 max-w-md" />
     <div className="mt-8 grid gap-4 sm:grid-cols-3">
       {[0, 1, 2].map((item) => (
-        <div key={item} className="skeleton h-24 rounded-3xl" />
+        <div key={item} className="skeleton h-24" />
       ))}
     </div>
     <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
       {[0, 1, 2].map((item) => (
-        <div key={item} className="skeleton h-80 rounded-[1.75rem]" />
+        <div key={item} className="skeleton h-80" />
       ))}
     </div>
   </main>
@@ -163,14 +163,14 @@ const Dashboard = () => {
   if (!user) {
     return (
       <main className="relative z-10 mx-auto flex min-h-screen max-w-2xl items-center px-5 pt-28 pb-16 sm:px-8">
-        <div className="glass-panel reveal w-full rounded-[2rem] p-8 text-center sm:p-10">
-          <span className="stat-icon mx-auto h-12 w-12 rounded-2xl">
+        <div className="glass-panel reveal w-full p-8 text-center sm:p-10">
+          <span className="stat-icon mx-auto h-12 w-12">
             <LockIcon className="h-5 w-5" />
           </span>
-          <h1 className="font-display mt-5 text-3xl font-semibold tracking-tight text-white">
+          <h1 className="font-display mt-5 text-4xl tracking-tight text-term">
             Inicia sesión para ver tus códigos
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-400">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
             Tu sesión expiró o todavía no has entrado. Inicia sesión y volverás a
             tu panel al instante.
           </p>
@@ -200,10 +200,10 @@ const Dashboard = () => {
             <span className="eyebrow-dot" />
             Panel personal
           </span>
-          <h1 className="font-display mt-4 text-4xl leading-tight font-semibold tracking-tight text-white sm:text-5xl">
+          <h1 className="font-display mt-4 text-5xl leading-[0.95] tracking-tight text-term sm:text-6xl">
             Hola, <span className="gradient-text">{user.username}</span>.
           </h1>
-          <p className="mt-3 max-w-lg text-base text-slate-300/80">
+          <p className="mt-3 max-w-lg text-base text-term/80">
             Aquí tienes tus códigos QR guardados. Copia su contenido o descarga
             cada uno en PNG.
           </p>
@@ -221,10 +221,10 @@ const Dashboard = () => {
             <QrIcon className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
+            <p className="text-xs font-semibold tracking-wide text-dim uppercase">
               Códigos guardados
             </p>
-            <p className="font-display mt-1 text-2xl font-semibold text-white">
+            <p className="font-display mt-1 text-2xl font-semibold text-term">
               {qrCodes.length}
             </p>
           </div>
@@ -235,10 +235,10 @@ const Dashboard = () => {
             <SaveIcon className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
+            <p className="text-xs font-semibold tracking-wide text-dim uppercase">
               Último guardado
             </p>
-            <p className="font-display mt-1 text-base font-semibold text-white">
+            <p className="font-display mt-1 text-base font-semibold text-term">
               {latest ? formatDate(latest.createdAt) : "Todavía no hay"}
             </p>
           </div>
@@ -249,11 +249,11 @@ const Dashboard = () => {
             <ShieldCheckIcon className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
+            <p className="text-xs font-semibold tracking-wide text-dim uppercase">
               Cuenta
             </p>
-            <p className="mt-1 flex items-center gap-1.5 truncate text-sm font-semibold text-white">
-              <UserIcon className="h-4 w-4 shrink-0 text-cyan-300" />
+            <p className="mt-1 flex items-center gap-1.5 truncate text-sm font-semibold text-term">
+              <UserIcon className="h-4 w-4 shrink-0 text-phos" />
               <span className="truncate">{user.email}</span>
             </p>
           </div>
@@ -261,16 +261,16 @@ const Dashboard = () => {
       </div>
 
       {qrCodes.length === 0 ? (
-        <div className="glass-panel reveal reveal-delay-2 mt-8 rounded-[2rem] px-6 py-14 text-center sm:px-10">
+        <div className="glass-panel reveal reveal-delay-2 mt-8 px-6 py-14 text-center sm:px-10">
           <div className="qr-mini-frame">
             <div className="qr-placeholder" style={{ width: 188 }}>
-              <QrIcon className="h-20 w-20 text-indigo-950" />
+              <QrIcon className="h-20 w-20 text-ink" />
             </div>
           </div>
-          <h2 className="font-display mt-6 text-2xl font-semibold tracking-tight text-white">
+          <h2 className="font-display mt-6 text-3xl tracking-tight text-term">
             Aún no tienes códigos guardados
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-400">
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-dim">
             Crea tu primer código QR, pulsa «Guardar en mi cuenta» y aparecerá
             aquí para descargarlo cuando quieras.
           </p>
@@ -282,10 +282,10 @@ const Dashboard = () => {
       ) : (
         <section className="reveal reveal-delay-2 mt-8" aria-label="Códigos QR guardados">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-display text-xl font-semibold tracking-tight text-white">
+            <h2 className="font-display text-2xl tracking-tight text-term">
               Mis códigos QR
             </h2>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-dim">
               {qrCodes.length} {qrCodes.length === 1 ? "código" : "códigos"}
             </span>
           </div>
