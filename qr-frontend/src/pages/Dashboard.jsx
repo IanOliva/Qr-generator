@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { QRCodeCanvas } from "qrcode.react";
 import toast from "react-hot-toast";
 import useAuth from "../hooks/useAuth";
-import TiltCard from "../components/TiltCard";
 import {
   CopyIcon,
   DownloadIcon,
@@ -61,8 +60,8 @@ const SavedQRCard = ({ qr }) => {
   };
 
   return (
-    <TiltCard className="qr-item glass-panel p-5" intensity={5}>
-      <div className="tilt-pop-soft">
+    <div className="qr-item glass-panel p-5">
+      <div>
         <div className="flex items-start justify-between gap-3">
           <span className="mini-badge">
             <QrIcon className="h-3.5 w-3.5" />
@@ -105,7 +104,7 @@ const SavedQRCard = ({ qr }) => {
           </button>
         </div>
       </div>
-    </TiltCard>
+    </div>
   );
 };
 

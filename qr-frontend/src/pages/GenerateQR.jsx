@@ -4,7 +4,6 @@ import { QRCodeSVG } from "qrcode.react";
 import toast from "react-hot-toast";
 import api, { getErrorMessage } from "../lib/api";
 import useAuth from "../hooks/useAuth";
-import TiltCard from "../components/TiltCard";
 import {
   AlertIcon,
   ArrowRightIcon,
@@ -222,8 +221,8 @@ const GenerateQR = () => {
             <div className="preview-backplate preview-backplate-two" aria-hidden="true" />
             <div className="preview-backplate preview-backplate-one" aria-hidden="true" />
 
-            <TiltCard className="preview-card glass-panel" intensity={9}>
-              <div className="tilt-pop">
+            <div className="preview-card glass-panel">
+              <div>
                 <div className="mb-5 flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold tracking-[0.18em] text-cyan-200/80 uppercase">
@@ -279,7 +278,7 @@ const GenerateQR = () => {
                   </a>
                 )}
               </div>
-            </TiltCard>
+            </div>
 
             <div className="float-chip float-chip--top">
               <SparklesIcon className="h-4 w-4 text-cyan-300" />

@@ -3,7 +3,6 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import useAuth from "../hooks/useAuth";
 import { getErrorMessage } from "../lib/api";
-import TiltCard from "../components/TiltCard";
 import {
   AlertIcon,
   ArrowRightIcon,
@@ -176,8 +175,8 @@ const Login = () => {
         </section>
 
         <section className="reveal reveal-delay-1 mx-auto w-full max-w-md lg:max-w-none">
-          <TiltCard className="glass-panel rounded-[2rem] p-6 sm:p-8" intensity={7}>
-            <div className="tilt-pop-soft">
+          <div className="glass-panel rounded-[2rem] p-6 sm:p-8">
+            <div>
               <div className="mb-6 flex items-center justify-between gap-3 lg:hidden">
                 <span className="eyebrow">
                   <span className="eyebrow-dot" />
@@ -348,7 +347,7 @@ const Login = () => {
                 <span>Conexión protegida y datos cifrados</span>
               </div>
             </div>
-          </TiltCard>
+          </div>
 
           <p className="mt-4 text-center text-sm text-slate-400">
             <Link to="/" className="inline-flex items-center gap-1.5 hover:text-cyan-200">
