@@ -23,6 +23,7 @@ The patch files are in [`patches/`](patches/). Each patch is a `git format-patch
 | `0002-api-tests.patch` | Adds `backend/tests/api.test.js` with 20 API security and regression tests. |
 | `0003-frontend-3d-redesign.patch` | Replaces the UI with the new design system, 3D tilt cards, interactive background, auth context, login/register page, dashboard, generator page, and the Vite `/api` proxy. |
 | `0004-docs.patch` | Adds this roadmap, `SECURITY_AUDIT.md`, and updates the frontend README. |
+| `0005-security-deps.patch` | Updates backend and frontend lockfiles, upgrades `bcrypt` to v6 and overrides `uuid` to a patched version so `npm audit` reports 0 vulnerabilities in both folders. |
 
 ### Apply on a fresh clone
 
